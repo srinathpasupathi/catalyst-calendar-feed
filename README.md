@@ -176,6 +176,10 @@ An event has a `title`, and either `start`, `end` and `timeZone`, or `firstDay` 
 - You have thousands of events. The function stops with an error at 6,000 rows, counting all revisions, instead of leaving events out.
 - Your team already shares a calendar in Zoho Calendar, Google Calendar or Outlook. Those can publish a feed themselves.
 
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
+
 ## Related examples
 
 - [catalyst-api-keys](https://github.com/srinathpasupathi/catalyst-api-keys): add API keys and rate limits to an API

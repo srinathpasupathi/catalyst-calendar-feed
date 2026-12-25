@@ -26,7 +26,7 @@ Calendar feed on Catalyst by Zoho: one web client, one Advanced I/O function (st
 - Only an insert into a unique column is a safe claim. A conditional UPDATE is not a lock.
 - The SDK sends a write again after a socket error. On `DUPLICATE_VALUE`, compare the token before you decide that someone else won.
 - ZCQL `=` ignores case, a unique column does not. IDs are lower case only.
-- One ZCQL query returns at most 300 rows. Read on with `ROWID > last` until fewer come back.
+- One ZCQL query returns at most 300 rows by default. Read on with `ROWID > last` until fewer come back.
 - Check the length of a text before you write it to a Var Char column.
 - Integers come back as text. Convert in `lib/catalyst.js` only.
 - Catalyst answers HEAD with a 405 before the function runs.
@@ -44,3 +44,7 @@ Calendar feed on Catalyst by Zoho: one web client, one Advanced I/O function (st
 - An unset `EDITOR_KEY` closes the editor routes.
 - Every value in ZCQL goes through `safe()`. The page uses `textContent`, never `innerHTML`.
 - Use only made-up events in tests. Never commit `catalyst-config.json`.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
