@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "targets": ["calendar_feed"],
+    "ignore": [],
+    "source": "functions"
+  },
+  "client": {
+    "source": "client"
+  }
+}

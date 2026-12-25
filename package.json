@@ -1,0 +1,13 @@
+{
+  "name": "catalyst-calendar-feed",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "npm ci && npm ci --prefix functions/calendar_feed",
+    "test": "node --test test/*.test.js",
+    "preview": "node test/preview.js"
+  },
+  "devDependencies": { "ical.js": "2.2.1" }
+}

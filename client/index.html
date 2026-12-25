@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar feed</title>
+  <link rel="stylesheet" href="main.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Calendar feed</h1>
+    <button id="sign-out" type="button" class="quiet" hidden>Forget key</button>
+  </header>
+  <main>
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <form id="key-form" class="card">
+      <h2>Editor key</h2>
+      <label for="key">Key</label>
+      <input id="key" type="password" autocomplete="off" required>
+      <p class="hint">Kept in this browser tab only.</p>
+      <button type="submit">Continue</button>
+    </form>
+
+    <div id="app" hidden>
+      <form id="event-form" class="card">
+        <h2 id="form-title" tabindex="-1">Add an event</h2>
+        <label for="title">Title</label>
+        <input id="title" maxlength="200" autocomplete="off" required>
+        <label class="check"><input id="all-day" type="checkbox"> Whole days</label>
+        <div id="timed">
+          <label for="start">Start</label>
+          <input id="start" type="datetime-local" min="2000-01-01T00:00" max="2099-12-31T23:59" required>
+          <label for="end">End</label>
+          <input id="end" type="datetime-local" min="2000-01-01T00:00" max="2099-12-31T23:59" required>
+          <label for="zone">Time zone of these times</label>
+          <input id="zone" list="zones" autocomplete="off" required>
+          <datalist id="zones"></datalist>
+        </div>
+        <div id="days" hidden>
+          <label for="first-day">First day</label>
+          <input id="first-day" type="date" min="2000-01-01" max="2099-12-31">
+          <label for="last-day">Last day</label>
+          <input id="last-day" type="date" min="2000-01-01" max="2099-12-31">
+        </div>
+        <label for="place">Place (optional)</label>
+        <input id="place" maxlength="200" autocomplete="off">
+        <label for="details">Details (optional)</label>
+        <textarea id="details" maxlength="5000" rows="3"></textarea>
+        <label for="link">Link (optional)</label>
+        <input id="link" type="url" maxlength="255" autocomplete="off">
+        <button type="submit">Save</button>
+        <button id="stop-editing" type="button" class="quiet" hidden>Stop editing</button>
+      </form>
+
+      <section class="card" aria-labelledby="events-title">
+        <h2 id="events-title">Events</h2>
+        <ul id="events"></ul>
+        <p id="no-events" class="hint" hidden>No events yet.</p>
+      </section>
+
+      <section class="card" aria-labelledby="links-title">
+        <h2 id="links-title">Feed links</h2>
+        <p class="hint">Anyone with an address can read all events. Use one link for each group.</p>
+        <div id="new-address" hidden>
+          <p><strong id="address-title"></strong> Copy it now. It is not shown again.</p>
+          <label for="address">Address</label>
+          <input id="address" readonly>
+          <button id="copy" type="button">Copy</button>
+          <a id="subscribe">Open in a calendar app</a>
+        </div>
+        <ul id="links"></ul>
+        <form id="link-form">
+          <label for="label">Who is the new link for?</label>
+          <input id="label" maxlength="100" autocomplete="off" required>
+          <button type="submit">Create link</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "deployment": {
+    "name": "calendar_feed",
+    "stack": "node24",
+    "type": "advancedio",
+    "env_variables": {
+      "EDITOR_KEY": "replace-with-a-long-random-value",
+      "CALENDAR_NAME": "Example Club",
+      "CALENDAR_UID_DOMAIN": "calendar.example.com"
+    }
+  },
+  "execution": {
+    "main": "index.js"
+  }
+}
